@@ -1,0 +1,62 @@
+:root {
+  --bg: #f5f7fb;
+  --text: #1c2230;
+  --card: rgba(255, 255, 255, 0.7);
+  --accent: #5b7cfa;
+  --category-blue: #5b7cfa;
+  --category-red: #ff5f6d;
+  --category-green: #38b000;
+}
+
+html[data-theme='dark'] {
+  --bg: #11141f;
+  --text: #f1f5ff;
+  --card: rgba(23, 29, 44, 0.65);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at 10% 10%, #7a89ff22, transparent 45%), var(--bg);
+  color: var(--text);
+  transition: background .4s ease, color .4s ease;
+}
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 2rem; margin: 1rem; border-radius: 18px;
+}
+.glass {
+  background: var(--card); backdrop-filter: blur(12px);
+  border: 1px solid #ffffff33;
+}
+.logo { font-weight: 800; color: inherit; text-decoration: none; }
+.logo span { color: var(--accent); }
+
+main { width: min(1180px, 92vw); margin: auto; }
+.hero-card, .news-card, .panel { border-radius: 22px; padding: 1.2rem; background: var(--card); border: 1px solid #ffffff2e; }
+.hero-card { min-height: 220px; background: linear-gradient(135deg, var(--accent), #8f6dff); color: #fff; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); margin-block: 1.5rem; }
+.categories-grid { display: flex; gap: .7rem; flex-wrap: wrap; margin-block: 1rem; }
+.category-pill { padding: .5rem .9rem; border-radius: 999px; text-decoration: none; color: inherit; background: var(--card); }
+
+.newsletter { padding: 1.2rem; border-radius: 18px; margin: 2rem 0; }
+.newsletter form { display: flex; gap: .6rem; }
+input, textarea, button {
+  font: inherit; border-radius: 12px; border: 1px solid #bbb4; padding: .65rem .85rem;
+}
+button { cursor: pointer; background: var(--accent); color: white; border: none; }
+
+.article-page { max-width: 780px; margin: auto; }
+.read-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #4f7cff, #57f2cc); width: 0%; z-index: 100; }
+
+.profile-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); }
+.reveal { opacity: 0; transform: translateY(12px); }
+
+@media (max-width: 860px) {
+  .nav { flex-wrap: wrap; gap: .6rem; padding: .8rem 1rem; }
+  .search-box { width: 100%; }
+  .search-box input { width: 100%; }
+}

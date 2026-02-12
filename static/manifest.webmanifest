@@ -1,0 +1,9 @@
+{
+  "name": "Pulse News",
+  "short_name": "Pulse",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#11141f",
+  "theme_color": "#5b7cfa",
+  "icons": []
+}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Поиск · Pulse News{% endblock %}
+{% block content %}
+<section class="page-head"><h1>Поиск: {{ query }}</h1></section>
+<section class="cards">
+{% for article in articles %}
+  <article class="news-card"><h3><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3><p>{{ article.summary }}</p></article>
+{% empty %}
+  <p>Ничего не найдено.</p>
+{% endfor %}
+</section>
+{% endblock %}

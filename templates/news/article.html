@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} · Pulse News{% endblock %}
+{% block content %}
+<article class="article-page">
+  <div class="read-progress" id="read-progress"></div>
+  <header>
+    <h1>{{ article.title }}</h1>
+    <p>{{ article.author.username }} · {{ article.published_at|date:'d.m.Y H:i' }} · {{ article.reading_time_minutes }} мин</p>
+    <div class="actions">
+      <button class="like-btn" data-slug="{{ article.slug }}">❤️ <span>{{ article.likes }}</span></button>
+      <form action="{% url 'save_article' article.slug %}" method="post">{% csrf_token %}<button>🔖 Сохранить</button></form>
+    </div>
+  </header>
+  <section class="content">{{ article.content|linebreaks }}</section>
+</article>
+
+<section class="related">
+  <h3>Похожие</h3>
+  {% for rel in related %}
+    <a href="{{ rel.get_absolute_url }}">{{ rel.title }}</a>
+  {% endfor %}
+</section>
+
+<section class="comments glass">
+  <h3>Комментарии</h3>
+  {% if user.is_authenticated %}
+  <form action="{% url 'post_comment' article.slug %}" method="post">
+    {% csrf_token %}
+    {{ comment_form }}
+    <button>Отправить</button>
+  </form>
+  {% endif %}
+  {% for c in comments %}
+    <article class="comment"><b>{{ c.author.username }}</b><p>{{ c.text }}</p></article>
+  {% empty %}<p>Комментариев пока нет.</p>{% endfor %}
+</section>
+{% endblock %}
