@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Профиль · Pulse News{% endblock %}
+{% block content %}
+<section class="profile-grid">
+  <div class="glass panel">
+    <h2>{{ user.username }}</h2>
+    <p>{{ user.bio|default:'Добавьте био в настройках профиля.' }}</p>
+  </div>
+  <div class="glass panel">
+    <h3>Сохраненные статьи</h3>
+    {% for article in saved %}<a href="{{ article.get_absolute_url }}">{{ article.title }}</a><br>{% empty %}Нет сохраненных.{% endfor %}
+  </div>
+  <div class="glass panel">
+    <h3>История просмотров</h3>
+    {% for item in history %}<a href="{{ item.article.get_absolute_url }}">{{ item.article.title }}</a><br>{% empty %}Пусто.{% endfor %}
+  </div>
+</section>
+{% endblock %}

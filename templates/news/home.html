@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Главная · Pulse News{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="swiper hero-swiper">
+    <div class="swiper-wrapper">
+      {% for item in featured %}
+      <article class="swiper-slide hero-card" style="--accent: var(--category-{{ item.category.color_scheme|default:'blue' }});">
+        <h2><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h2>
+        <p>{{ item.summary }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="categories-grid">
+  {% for category in categories %}
+    <a href="{% url 'category_detail' category.slug %}" class="category-pill">
+      {{ category.name }} <small>{{ category.article_count }}</small>
+    </a>
+  {% endfor %}
+</section>
+
+<section class="cards" id="feed">
+  {% for article in page_obj %}
+  <article class="news-card reveal" itemscope itemtype="https://schema.org/NewsArticle">
+    <h3 itemprop="headline"><a href="{{ article.get_absolute_url }}">{{ article.title }}</a></h3>
+    <p itemprop="description">{{ article.summary }}</p>
+    <div class="meta">{{ article.author.username }} · {{ article.reading_time_minutes }} мин · {{ article.views }} просмотров</div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="newsletter glass">
+  <h3>Email-рассылка</h3>
+  <form id="newsletter-form">
+    {% csrf_token %}
+    {{ newsletter_form.email }}
+    <button>Подписаться</button>
+  </form>
+</section>
+{% endblock %}
